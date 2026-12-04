@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PetDocs — Личный кабинет</title>
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>🐾 PetDocs</h1>
+            <span>ГосУслуги для животных</span>
+        </header>
+
+        <section id="auth-section" class="auth-container">
+            <h2>Личный кабинет</h2>
+            <p>Войдите или зарегистрируйтесь</p>
+
+            <input id="email" type="email" placeholder="Электронная почта" />
+            <input id="password" type="password" placeholder="Пароль" />
+
+            <button onclick="login()">Войти</button>
+            <button class="secondary" onclick="register()">Регистрация</button>
+
+            <p id="auth-message"></p>
+        </section>
+
+        <div id="dashboard" hidden>
+            <aside>
+                <h2>PetDocs</h2>
+
+                <button onclick="showPage('home')">Главная</button>
+                <button onclick="showPage('pets')">Мои питомцы</button>
+                <button onclick="showPage('documents')">Документы</button>
+                <button onclick="showPage('profile')">Профиль</button>
+                <button id="admin-button" onclick="showPage('admin')" hidden>
+                    Администрирование
+                </button>
+                <button onclick="logout()">Выйти</button>
+            </aside>
+
+            <main>
+                <section id="home" class="page">
+                    <h2>Личный кабинет</h2>
+                    <p>Добро пожаловать в PetDocs!</p>
+
+                    <div class="stats">
+                        <div class="card">
+                            <h3>Питомцы</h3>
+                            <strong id="pets-count">0</strong>
+                        </div>
+
+                        <div class="card">
+                            <h3>Документы</h3>
+                            <strong id="documents-count">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Забота о ваших питомцах</h3>
+                        <p>
+                            Храните ветеринарные паспорта, справки и сведения о
+                            прививках в одном месте.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="pets" class="page" hidden>
+                    <h2>Мои питомцы</h2>
+
+                    <div class="card">
+                        <h3>Добавить питомца</h3>
+
+                        <input id="pet-name" placeholder="Кличка" />
+                        <input id="pet-species" placeholder="Вид животного" />
+                        <input id="pet-breed" placeholder="Порода" />
+
+                        <button onclick="addPet()">Добавить питомца</button>
+                    </div>
+
+                    <div id="pets-list"></div>
+                </section>
+
+                <section id="documents" class="page" hidden>
+                    <h2>Ветеринарные документы</h2>
+
+                    <div class="card">
+                        <h3>Добавить документ</h3>
+
+                        <select id="document-pet"></select>
+
+                        <input
+                            id="document-title"
+                            placeholder="Название документа"
+                        />
+
+                        <select id="document-type">
+                            <option>Ветеринарный паспорт</option>
+                            <option>Справка</option>
+                            <option>Вакцинация</option>
+                            <option>Другое</option>
+                        </select>
+
+                        <textarea
+                            id="document-description"
+                            placeholder="Описание"
+                        ></textarea>
+
+                        <button onclick="addDocument()">
+                            Сохранить документ
+                        </button>
+                    </div>
+
+                    <div id="documents-list"></div>
+                </section>
+
+                <section id="profile" class="page" hidden>
+                    <h2>Мой профиль</h2>
+
+                    <div class="card">
+                        <h3>Информация об аккаунте</h3>
+                        <p>Электронная почта:</p>
+                        <strong id="profile-email"></strong>
+                        <p>Роль пользователя:</p>
+                        <strong id="profile-role"></strong>
+                        <p id="access-message"></p>
+                        <button onclick="checkAdminAccess()">
+                            Проверить права администратора
+                        </button>
+                    </div>
+                </section>
+                <section id="admin" class="page" hidden>
+                    <h2>Панель администратора</h2>
+                    <p>Управление пользователями PetDocs</p>
+
+                    <div class="card">
+                        <h3>Зарегистрировано пользователей</h3>
+                        <strong id="users-count">0</strong>
+                    </div>
+
+                    <div class="card">
+                        <h3>Список пользователей</h3>
+                        <div id="users-list"></div>
+
+                        <button onclick="loadUsers()">Обновить список</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="/static/script.js"></script>
+    </body>
+</html>

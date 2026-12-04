@@ -6,6 +6,7 @@ from slowapi.util import get_remote_address
 from app.database import get_db
 from app.auth.schemas import UserRegister, UserResponse, Token
 from app.auth.service import register_user, login_user
+from app.core.security import get_current_user
 
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
@@ -25,3 +26,8 @@ def login(
     db=Depends(get_db)
 ):
     return login_user(db, form.username, form.password)
+
+
+@router.get("/me", response_model=UserResponse)
+def get_profile(user=Depends(get_current_user)):
+    return user

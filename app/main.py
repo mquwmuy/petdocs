@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.util import get_remote_address
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.auth.router import router as auth_router
@@ -32,7 +33,9 @@ app.include_router(pets_router)
 app.include_router(documents_router)
 app.include_router(admin_router)
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 
 @app.get("/")
 def home():
-    return {"message": "Welcome to PetDocs"}
+    return FileResponse("static/index.html")
